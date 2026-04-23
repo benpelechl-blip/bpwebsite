@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ========== SEO META TAGS ========== -->
+<title>BP Websites — Web Design Perth | Websites That Convert</title>
+<meta name="description" content="BP Websites is a Perth-based web design agency building high-performance, conversion-focused websites for businesses across Australia and globally. Get started today.">
+<meta name="keywords" content="web design Perth, website design Perth, web development Perth, conversion websites, BP Websites, landing page design, website redesign Perth">
+<meta name="author" content="BP Websites">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.bpwebsites.com.au/">
+
+<!-- Open Graph -->
+<meta property="og:title" content="BP Websites — Websites That Turn Visitors Into Customers">
+<meta property="og:description" content="Perth-based web design agency. 120+ websites built. +300% average conversion lift. Get a site that works as hard as you do.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.bpwebsites.com.au/">
+<meta property="og:image" content="https://www.bpwebsites.com.au/og-image.jpg">
+<meta property="og:site_name" content="BP Websites">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BP Websites — Websites That Convert">
+<meta name="twitter:description" content="Perth-based web design. 120+ sites built. Results guaranteed.">
+
+<!-- ========== GOOGLE ANALYTICS ========== -->
+<!-- STEP: Replace G-XXXXXXXXXX with your real Google Analytics Measurement ID -->
+<!-- Get yours free at: https://analytics.google.com -->
+<!--
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+-->
+
+<!-- ========== FONTS ========== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+
+<!-- ========== STRUCTURED DATA (Google Rich Results) ========== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "BP Websites",
+  "description": "Perth-based web design agency building high-performance websites that convert visitors into customers.",
+  "url": "https://www.bpwebsites.com.au",
+  "telephone": "+61483887494",
+  
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Perth",
+    "addressRegion": "WA",
+    "addressCountry": "AU"
+  },
+  "areaServed": ["Perth", "Australia", "Worldwide"],
+  "serviceType": ["Web Design", "Web Development", "Landing Pages", "Website Redesign"]
+}
+</script>
+
+<style>
+/* =========================================
+   CSS VARIABLES & RESET
+========================================= */
+:root {
+  --black: #080808;
+  --white: #f5f4f0;
+  --accent: #0057FF;
+  --accent-light: #3d7fff;
+  --mid: #1a1a1a;
+  --muted: #777;
+  --border: rgba(255,255,255,0.07);
+  --card-bg: #101010;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   CUSTOM CURSOR (desktop only)
+========================================= */
+@media (pointer: fine) {
+  body { cursor: none; }
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.25s, height 0.25s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1.5px solid rgba(0,87,255,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.15s ease;
+  }
+  .cursor.hover { width: 18px; height: 18px; }
+  .cursor-ring.hover { width: 56px; height: 56px; border-color: rgba(0,87,255,0.85); }
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 4rem;
+  transition: background 0.4s, padding 0.3s, backdrop-filter 0.4s, border 0.4s;
+}
+nav.scrolled {
+  background: rgba(8,8,8,0.9);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  padding: 1rem 4rem;
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.nav-logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  align-items: center;
+}
+.nav-links a {
+  color: rgba(245,244,240,0.55);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: var(--accent) !important;
+  color: #fff !important;
+  padding: 0.6rem 1.4rem !important;
+  border-radius: 3px;
+  font-weight: 500 !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--accent-light) !important; }
+
+/* Mobile hamburger */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+  z-index: 1001;
+}
+.nav-hamburger span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile overlay nav */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(8,8,8,0.97);
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.mobile-nav.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.mobile-nav a {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  transition: color 0.2s;
+}
+.mobile-nav a:hover { color: var(--accent); }
+.mobile-nav .mob-cta {
+  background: var(--accent);
+  color: #fff !important;
+  padding: 0.9rem 2.5rem;
+  border-radius: 3px;
+  font-size: 1.1rem !important;
+}
+
+/* =========================================
+   HERO
+========================================= */
+.hero-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg { position: absolute; inset: 0; background: var(--black); z-index: 0; }
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,87,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,87,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: 1;
+}
+.hero-glow {
+  position: absolute;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(0,87,255,0.16) 0%, transparent 70%);
+  top: -150px; right: -200px;
+  z-index: 1;
+  animation: glowPulse 7s ease-in-out infinite;
+}
+.hero-glow2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(0,87,255,0.07) 0%, transparent 70%);
+  bottom: 0; left: -100px;
+  z-index: 1;
+  animation: glowPulse 9s ease-in-out infinite reverse;
+}
+@keyframes glowPulse {
+  0%,100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 7rem 4rem 5rem;
+  width: 100%;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-tag::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+.hero-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 6.5vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.8rem;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.3s forwards;
+}
+.hero-h1 em { font-style: normal; color: var(--accent); }
+.hero-sub {
+  font-size: 1.1rem;
+  color: rgba(245,244,240,0.5);
+  max-width: 520px;
+  line-height: 1.75;
+  margin-bottom: 2.8rem;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.45s forwards;
+}
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.6s forwards;
+}
+.hero-stats {
+  display: flex;
+  gap: 3.5rem;
+  margin-top: 5rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.8s forwards;
+}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 1rem 2.2rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 3px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.2s, transform 0.2s;
+  line-height: 1.4;
+}
+.btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); }
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(245,244,240,0.2);
+  padding: 1rem 2.2rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 400;
+  border-radius: 3px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: border-color 0.2s, transform 0.2s;
+  line-height: 1.4;
+}
+.btn-outline:hover { border-color: rgba(245,244,240,0.55); transform: translateY(-2px); }
+.btn-white {
+  background: #fff;
+  color: var(--accent);
+  border: none;
+  padding: 1.1rem 2.8rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border-radius: 3px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.btn-white:hover { transform: translateY(-2px); opacity: 0.92; }
+
+/* =========================================
+   MARQUEE
+========================================= */
+.marquee-wrap {
+  background: var(--accent);
+  overflow: hidden;
+  padding: 0.85rem 0;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex;
+  animation: marquee 22s linear infinite;
+}
+.marquee-item {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 0 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+.marquee-item::after { content: '✦'; font-size: 0.45rem; opacity: 0.7; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* =========================================
+   SECTIONS — BASE
+========================================= */
+.section-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 7rem 4rem;
+}
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.section-label::before { content: ''; display: block; width: 20px; height: 1px; background: var(--accent); }
+.section-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.2rem;
+}
+.section-sub {
+  color: rgba(245,244,240,0.48);
+  font-size: 1rem;
+  max-width: 540px;
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+/* =========================================
+   SOCIAL PROOF
+========================================= */
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-top: 4rem;
+}
+.proof-metric {
+  background: var(--card-bg);
+  padding: 2.8rem;
+  transition: background 0.3s;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s;
+}
+.proof-metric:hover { background: #161616; border-bottom-color: var(--accent); }
+.proof-num {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 0.6rem;
+}
+.proof-desc {
+  color: rgba(245,244,240,0.45);
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.5;
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 2px;
+}
+.testimonial-card {
+  background: var(--card-bg);
+  padding: 2.5rem;
+  transition: background 0.3s, transform 0.3s;
+}
+.testimonial-card:hover { background: #161616; transform: translateY(-3px); }
+.testimonial-quote {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: rgba(245,244,240,0.72);
+  font-weight: 300;
+  margin-bottom: 1.8rem;
+  font-style: italic;
+}
+.testimonial-author { display: flex; align-items: center; gap: 0.9rem; }
+.author-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #7c3aed);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: #fff;
+  font-family: var(--font-display);
+  flex-shrink: 0;
+}
+.author-name { font-weight: 500; font-size: 0.875rem; }
+.author-role { color: var(--muted); font-size: 0.77rem; }
+.stars { color: #facc15; font-size: 0.75rem; margin-bottom: 1.2rem; letter-spacing: 0.1em; }
+
+/* =========================================
+   SERVICES
+========================================= */
+.services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 4rem;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+.service-card {
+  background: var(--card-bg);
+  padding: 3rem;
+  border-left: 3px solid transparent;
+  transition: all 0.3s;
+}
+.service-card:hover { background: #131313; border-left-color: var(--accent); }
+.service-icon {
+  width: 50px; height: 50px;
+  background: rgba(0,87,255,0.1);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.8rem;
+  font-size: 1.3rem;
+}
+.service-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  letter-spacing: -0.01em;
+}
+.service-desc {
+  color: rgba(245,244,240,0.47);
+  font-size: 0.9rem;
+  line-height: 1.75;
+  margin-bottom: 1.8rem;
+  font-weight: 300;
+}
+.service-outcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+.service-outcome::before { content: '→'; }
+
+/* =========================================
+   PORTFOLIO
+========================================= */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 4rem;
+}
+.portfolio-card {
+  background: var(--card-bg);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.4s;
+}
+.portfolio-card:hover { transform: translateY(-5px); }
+.portfolio-card:nth-child(1) { grid-column: span 2; }
+.portfolio-thumb {
+  height: 280px;
+  position: relative;
+  overflow: hidden;
+  background: #0d0d0d;
+}
+.portfolio-card:nth-child(1) .portfolio-thumb { height: 340px; }
+.mock-browser {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  transition: transform 0.6s ease;
+}
+.portfolio-card:hover .mock-browser { transform: scale(1.03) translateY(-4px); }
+.mock-bar {
+  background: #1e1e1e;
+  padding: 7px 10px;
+  display: flex; align-items: center; gap: 5px;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.mock-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.mock-dot-r { background: #ff5f57; }
+.mock-dot-y { background: #febc2e; }
+.mock-dot-g { background: #28c840; }
+.mock-url {
+  background: #2a2a2a;
+  border-radius: 3px;
+  padding: 3px 9px;
+  font-size: 8.5px;
+  color: rgba(255,255,255,0.3);
+  font-family: monospace;
+  flex: 1;
+  margin-left: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mock-screen { flex: 1; overflow: hidden; position: relative; }
+.portfolio-info { padding: 2rem 2rem 2.2rem; }
+.portfolio-tag {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.portfolio-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+.portfolio-result { font-size: 0.83rem; color: rgba(245,244,240,0.4); font-weight: 300; }
+.portfolio-result strong { color: #4ade80; font-weight: 500; }
+.portfolio-hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,87,255,0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.35s;
+  z-index: 2;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 2rem;
+  text-align: center;
+}
+.portfolio-card:hover .portfolio-hover-overlay { opacity: 1; }
+.overlay-problem { font-size: 0.8rem; color: rgba(255,255,255,0.7); font-weight: 300; }
+.overlay-result { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; }
+
+/* =========================================
+   PROCESS
+========================================= */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-top: 4rem;
+}
+.process-step {
+  background: var(--card-bg);
+  padding: 3rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.process-step:hover { background: #141414; }
+.step-num {
+  font-family: var(--font-display);
+  font-size: 5.5rem;
+  font-weight: 800;
+  color: rgba(0,87,255,0.06);
+  line-height: 1;
+  position: absolute;
+  top: 0.8rem; right: 1.2rem;
+  letter-spacing: -0.05em;
+}
+.step-icon { font-size: 1.5rem; margin-bottom: 1.2rem; display: block; }
+.step-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+  letter-spacing: -0.01em;
+}
+.step-desc { color: rgba(245,244,240,0.43); font-size: 0.875rem; line-height: 1.7; font-weight: 300; }
+
+/* =========================================
+   WHY US
+========================================= */
+.why-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+.why-list { margin-top: 2.5rem; }
+.why-item {
+  display: flex;
+  gap: 1.2rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.why-item:last-child { border-bottom: none; }
+.why-bullet {
+  width: 38px; height: 38px;
+  background: rgba(0,87,255,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.why-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+.why-desc { font-size: 0.875rem; color: rgba(245,244,240,0.43); line-height: 1.65; font-weight: 300; }
+
+.why-visual-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2.8rem;
+  position: relative;
+  overflow: hidden;
+}
+.why-visual-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+.card-inner-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.8rem; }
+.card-inner-stat {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.3rem;
+}
+.card-inner-sub { color: rgba(245,244,240,0.38); font-size: 0.85rem; margin-bottom: 2.2rem; }
+.bar-label { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 0.4rem; color: rgba(245,244,240,0.55); }
+.bar-wrap { height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; margin-bottom: 1rem; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--accent); border-radius: 2px; animation: barGrow 1.6s ease forwards; }
+@keyframes barGrow { from { width: 0; } }
+
+/* =========================================
+   ABOUT
+========================================= */
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+.about-badge {
+  display: inline-block;
+  background: rgba(0,87,255,0.1);
+  border: 1px solid rgba(0,87,255,0.2);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 0.4rem 0.9rem;
+  border-radius: 2px;
+  margin-bottom: 1.5rem;
+}
+.about-body {
+  color: rgba(245,244,240,0.55);
+  font-size: 1rem;
+  line-height: 1.85;
+  font-weight: 300;
+  margin-bottom: 1.3rem;
+}
+.about-body strong { color: var(--white); font-weight: 500; }
+.about-right { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; align-self: center; }
+.about-stat-card {
+  background: var(--card-bg);
+  padding: 2.2rem;
+  transition: background 0.3s;
+}
+.about-stat-card:hover { background: #161616; }
+.about-stat-num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.4rem;
+}
+.about-stat-label { color: rgba(245,244,240,0.38); font-size: 0.82rem; font-weight: 300; }
+
+/* =========================================
+   CTA BAND
+========================================= */
+.cta-band {
+  background: var(--accent);
+  padding: 7rem 4rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-band::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 40px,
+    rgba(255,255,255,0.03) 40px,
+    rgba(255,255,255,0.03) 41px
+  );
+}
+.cta-band-content { position: relative; z-index: 1; }
+.cta-band h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+  line-height: 1.02;
+}
+.cta-band p { color: rgba(255,255,255,0.7); font-size: 1.1rem; margin-bottom: 2.5rem; font-weight: 300; }
+
+/* =========================================
+   CONTACT
+========================================= */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 6rem;
+  align-items: start;
+}
+.contact-info-item {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+  align-items: flex-start;
+}
+.contact-icon {
+  width: 42px; height: 42px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.contact-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.contact-value { font-size: 0.95rem; font-weight: 400; }
+.contact-value a { color: inherit; text-decoration: none; transition: color 0.2s; }
+.contact-value a:hover { color: var(--accent); }
+
+/* Message us callout block */
+.contact-reach {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 2rem 2.2rem;
+}
+.contact-reach-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+.contact-reach-email {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  transition: color 0.2s;
+  margin-bottom: 0.8rem;
+}
+.contact-reach-email:hover { color: var(--accent); }
+.contact-reach-or {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.contact-reach-phone {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  transition: color 0.2s;
+}
+.contact-reach-phone:hover { color: var(--accent-light); }
+
+/* Form */
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-field label { font-size: 0.74rem; color: rgba(245,244,240,0.5); text-transform: uppercase; letter-spacing: 0.08em; }
+.form-field input,
+.form-field textarea,
+.form-field select {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--white);
+  padding: 0.9rem 1.1rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 300;
+  border-radius: 3px;
+  outline: none;
+  transition: border-color 0.25s;
+  resize: none;
+  -webkit-appearance: none;
+}
+.form-field input::placeholder,
+.form-field textarea::placeholder { color: rgba(245,244,240,0.25); }
+.form-field input:focus,
+.form-field textarea:focus,
+.form-field select:focus { border-color: var(--accent); }
+.form-field input.error,
+.form-field textarea.error,
+.form-field select.error { border-color: #f87171; }
+.form-field select { cursor: pointer; }
+.form-field select option { background: #1a1a1a; color: var(--white); }
+.form-field textarea { height: 130px; }
+.form-msg {
+  font-size: 0.85rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 3px;
+  display: none;
+  line-height: 1.5;
+}
+.form-msg.error-msg { color: #f87171; background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.18); }
+.form-msg.success-msg { color: #4ade80; background: rgba(74,222,128,0.07); border: 1px solid rgba(74,222,128,0.18); }
+.form-submit {
+  width: 100%;
+  padding: 1.1rem;
+  font-size: 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border-radius: 3px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, opacity 0.2s;
+}
+.form-submit:hover:not(:disabled) { background: var(--accent-light); transform: translateY(-2px); }
+.form-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+/* =========================================
+   FOOTER
+========================================= */
+footer {
+  background: #040404;
+  border-top: 1px solid var(--border);
+  padding: 0 4rem;
+}
+.footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 4rem;
+  padding: 5rem 0 4rem;
+}
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.8rem;
+}
+.footer-brand-name span { color: var(--accent); }
+.footer-tagline {
+  color: rgba(245,244,240,0.3);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 1.8rem;
+}
+.footer-socials { display: flex; gap: 0.7rem; }
+.social-link {
+  width: 36px; height: 36px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.social-link:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.footer-col h4 {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245,244,240,0.35);
+  margin-bottom: 1.3rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.footer-col ul a {
+  color: rgba(245,244,240,0.38);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 300;
+  transition: color 0.2s;
+}
+.footer-col ul a:hover { color: var(--white); }
+.footer-bottom {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(245,244,240,0.22);
+  font-size: 0.78rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.footer-bottom a { color: rgba(245,244,240,0.35); text-decoration: none; transition: color 0.2s; }
+.footer-bottom a:hover { color: var(--white); }
+
+/* =========================================
+   REVEAL ON SCROLL
+========================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+
+/* =========================================
+   RESPONSIVE — TABLET
+========================================= */
+@media (max-width: 1024px) {
+  .proof-grid { grid-template-columns: 1fr 1fr; }
+  .process-steps { grid-template-columns: 1fr 1fr; }
+  .why-layout { gap: 4rem; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
+@media (max-width: 768px) {
+  nav { padding: 1.1rem 1.5rem; }
+  nav.scrolled { padding: 0.9rem 1.5rem; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .mobile-nav { display: flex; }
+
+  .section-inner { padding: 4.5rem 1.5rem; }
+  .hero-content { padding: 6rem 1.5rem 4rem; }
+  .hero-h1 { font-size: clamp(2.8rem, 11vw, 4.5rem); }
+  .hero-stats { gap: 2rem; margin-top: 3.5rem; }
+  .hero-stat-num { font-size: 1.9rem; }
+
+  .proof-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .portfolio-card:nth-child(1) { grid-column: span 1; }
+  .portfolio-card:nth-child(1) .portfolio-thumb { height: 260px; }
+  .process-steps { grid-template-columns: 1fr; }
+  .why-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .about-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .about-right { grid-template-columns: 1fr 1fr; }
+  .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 2.5rem; padding: 3.5rem 0 3rem; }
+  footer { padding: 0 1.5rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .cta-band { padding: 5rem 1.5rem; }
+  .services-header { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR (desktop) -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#services" class="mob-link">Services</a>
+  <a href="#work" class="mob-link">Work</a>
+  <a href="#process" class="mob-link">Process</a>
+  <a href="#about" class="mob-link">About</a>
+  <a href="#contact" class="mob-cta mob-link">Start a Project</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">BP<span>.</span>Websites</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Start a Project</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ========== HERO ========== -->
+<div class="hero-wrap">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Perth-Based &nbsp;·&nbsp; Built for the World</div>
+    <h1 class="hero-h1">
+      Websites That Turn<br>Visitors Into
+      <em> Customers.</em>
+    </h1>
+    <p class="hero-sub">
+      We design and build high-performance websites for businesses ready to grow. No templates. No fluff. Just results.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get Started →</a>
+      <a href="#work" class="btn-outline">View Our Work</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num" data-count="120" data-suffix="+">120+</div>
+        <div class="hero-stat-label">Websites Built</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" data-count="300" data-suffix="%">+300%</div>
+        <div class="hero-stat-label">Avg. Conversion Lift</div>
+      </div>
+      <div>
+        <div class="hero-stat-num" data-count="98" data-suffix="%">98%</div>
+        <div class="hero-stat-label">Client Retention</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">5★</div>
+        <div class="hero-stat-label">Average Rating</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Landing Pages</span>
+    <span class="marquee-item">Web Development</span>
+    <span class="marquee-item">Conversion Design</span>
+    <span class="marquee-item">SEO Strategy</span>
+    <span class="marquee-item">Website Redesign</span>
+    <span class="marquee-item">E-Commerce</span>
+    <span class="marquee-item">Maintenance & Support</span>
+    <span class="marquee-item">Landing Pages</span>
+    <span class="marquee-item">Web Development</span>
+    <span class="marquee-item">Conversion Design</span>
+    <span class="marquee-item">SEO Strategy</span>
+    <span class="marquee-item">Website Redesign</span>
+    <span class="marquee-item">E-Commerce</span>
+    <span class="marquee-item">Maintenance & Support</span>
+  </div>
+</div>
+
+<!-- ========== SOCIAL PROOF ========== -->
+<section id="proof">
+  <div class="section-inner">
+    <div class="section-label reveal">Results</div>
+    <div class="section-h2 reveal">Trusted by Growing<br>Businesses.</div>
+
+    <div class="proof-grid">
+      <div class="proof-metric reveal reveal-d1">
+        <div class="proof-num" data-count="120" data-suffix="+">120+</div>
+        <div class="proof-desc">Websites designed and launched across Australia and internationally</div>
+      </div>
+      <div class="proof-metric reveal reveal-d2">
+        <div class="proof-num" data-count="300" data-suffix="%">+300%</div>
+        <div class="proof-desc">Average increase in leads and enquiries within 90 days of launch</div>
+      </div>
+      <div class="proof-metric reveal reveal-d3">
+        <div class="proof-num" data-count="98" data-suffix="%">98%</div>
+        <div class="proof-desc">Of clients stay with us after their first project is delivered</div>
+      </div>
+      <div class="proof-metric reveal reveal-d4">
+        <div class="proof-num">5★</div>
+        <div class="proof-desc">Rated across every client review on Google and Facebook</div>
+      </div>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-d1">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">"BP Websites completely transformed our online presence. Within two months, our enquiries doubled. Worth every cent."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SL</div>
+          <div>
+            <div class="author-name">Sarah L.</div>
+            <div class="author-role">Owner, SL Beauty Studio</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-d2">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">"They delivered exactly what they promised — a site that looks premium and actually generates leads. Couldn't be happier."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MK</div>
+          <div>
+            <div class="author-name">Marcus K.</div>
+            <div class="author-role">Director, Kinetic Trades</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-d3">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">"Fast, professional, and they actually understood our business. The new site feels like a totally different company — in the best way."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JR</div>
+          <div>
+            <div class="author-name">Jessica R.</div>
+            <div class="author-role">Founder, River & Co.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section id="services" style="background:#050505;">
+  <div class="section-inner">
+    <div class="services-header">
+      <div>
+        <div class="section-label reveal">What We Do</div>
+        <div class="section-h2 reveal">Built Around<br>Your Outcomes.</div>
+      </div>
+      <p class="section-sub reveal">We don't build websites for the sake of it. Every project starts with a clear goal — and ends when that goal is met.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal reveal-d1">
+        <div class="service-icon">⚡</div>
+        <div class="service-name">Landing Page Design</div>
+        <p class="service-desc">Purpose-built pages designed to convert. Every element — from headline to button — is optimised to turn visitors into leads or buyers.</p>
+        <span class="service-outcome">Higher conversion rates</span>
+      </div>
+      <div class="service-card reveal reveal-d2">
+        <div class="service-icon">🌐</div>
+        <div class="service-name">Full Website Development</div>
+        <p class="service-desc">From strategy to launch. We build complete, fast-loading websites that communicate your brand and drive real business growth.</p>
+        <span class="service-outcome">Complete digital presence</span>
+      </div>
+      <div class="service-card reveal reveal-d3">
+        <div class="service-icon">🔄</div>
+        <div class="service-name">Website Redesign</div>
+        <p class="service-desc">Your current site isn't doing enough. We strip it back, rebuild it with purpose, and make it the best salesperson you've ever had.</p>
+        <span class="service-outcome">More leads, better brand</span>
+      </div>
+      <div class="service-card reveal reveal-d4">
+        <div class="service-icon">🛡️</div>
+        <div class="service-name">Maintenance & Support</div>
+        <p class="service-desc">We keep your site fast, secure, and up to date. Ongoing care so you can focus on running your business, not your website.</p>
+        <span class="service-outcome">Worry-free website</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PORTFOLIO ========== -->
+<section id="work">
+  <div class="section-inner">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:0;">
+      <div>
+        <div class="section-label reveal">Our Work</div>
+        <div class="section-h2 reveal">Results That<br>Speak For Themselves.</div>
+      </div>
+      <a href="#contact" class="btn-outline reveal" style="flex-shrink:0;">Start Your Project →</a>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb">
+          <div class="mock-browser">
+            <div class="mock-bar">
+              <div class="mock-dot mock-dot-r"></div>
+              <div class="mock-dot mock-dot-y"></div>
+              <div class="mock-dot mock-dot-g"></div>
+              <div class="mock-url">kinetictrading.com.au</div>
+            </div>
+            <div class="mock-screen">
+              <svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+                <rect width="800" height="320" fill="#0a0a0a"/>
+                <!-- Hero bg -->
+                <rect width="800" height="180" fill="#0d1629"/>
+                <rect width="800" height="180" fill="url(#g1)"/>
+                <defs>
+                  <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#0a0f1e;stop-opacity:1"/>
+                    <stop offset="100%" style="stop-color:#0057FF;stop-opacity:0.3"/>
+                  </linearGradient>
+                </defs>
+                <!-- Nav bar -->
+                <rect width="800" height="30" fill="rgba(0,0,0,0.5)"/>
+                <rect x="20" y="9" width="40" height="12" rx="2" fill="#0057FF"/>
+                <rect x="70" y="12" width="30" height="6" rx="1" fill="rgba(255,255,255,0.15)"/>
+                <rect x="110" y="12" width="30" height="6" rx="1" fill="rgba(255,255,255,0.15)"/>
+                <rect x="150" y="12" width="30" height="6" rx="1" fill="rgba(255,255,255,0.15)"/>
+                <rect x="730" y="9" width="50" height="12" rx="2" fill="#0057FF"/>
+                <!-- Hero content -->
+                <rect x="40" y="55" width="160" height="22" rx="3" fill="rgba(255,255,255,0.9)"/>
+                <rect x="40" y="83" width="120" height="22" rx="3" fill="rgba(255,255,255,0.9)"/>
+                <rect x="40" y="108" width="200" height="9" rx="2" fill="rgba(255,255,255,0.2)"/>
+                <rect x="40" y="121" width="160" height="9" rx="2" fill="rgba(255,255,255,0.2)"/>
+                <rect x="40" y="141" width="80" height="22" rx="3" fill="#0057FF"/>
+                <rect x="130" y="141" width="70" height="22" rx="3" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                <!-- Hero image right side mockup -->
+                <rect x="440" y="38" width="320" height="130" rx="6" fill="rgba(0,87,255,0.12)" stroke="rgba(0,87,255,0.2)" stroke-width="1"/>
+                <rect x="460" y="55" width="140" height="8" rx="2" fill="rgba(255,255,255,0.1)"/>
+                <rect x="460" y="68" width="100" height="8" rx="2" fill="rgba(255,255,255,0.08)"/>
+                <rect x="460" y="81" width="120" height="8" rx="2" fill="rgba(255,255,255,0.08)"/>
+                <rect x="460" y="100" width="60" height="20" rx="3" fill="#0057FF" opacity="0.7"/>
+                <!-- Stats strip -->
+                <rect y="180" width="800" height="40" fill="#111"/>
+                <rect x="80" y="192" width="50" height="8" rx="2" fill="#0057FF" opacity="0.8"/>
+                <rect x="80" y="203" width="70" height="5" rx="1" fill="rgba(255,255,255,0.15)"/>
+                <rect x="230" y="192" width="50" height="8" rx="2" fill="#0057FF" opacity="0.8"/>
+                <rect x="230" y="203" width="70" height="5" rx="1" fill="rgba(255,255,255,0.15)"/>
+                <rect x="380" y="192" width="50" height="8" rx="2" fill="#0057FF" opacity="0.8"/>
+                <rect x="380" y="203" width="70" height="5" rx="1" fill="rgba(255,255,255,0.15)"/>
+                <rect x="530" y="192" width="50" height="8" rx="2" fill="#0057FF" opacity="0.8"/>
+                <rect x="530" y="203" width="70" height="5" rx="1" fill="rgba(255,255,255,0.15)"/>
+                <!-- Services cards -->
+                <rect x="20" y="232" width="180" height="75" rx="4" fill="#161616"/>
+                <rect x="30" y="243" width="20" height="20" rx="3" fill="rgba(0,87,255,0.15)"/>
+                <rect x="30" y="268" width="90" height="7" rx="1" fill="rgba(255,255,255,0.5)"/>
+                <rect x="30" y="279" width="130" height="5" rx="1" fill="rgba(255,255,255,0.12)"/>
+                <rect x="30" y="288" width="110" height="5" rx="1" fill="rgba(255,255,255,0.12)"/>
+                <rect x="214" y="232" width="180" height="75" rx="4" fill="#161616"/>
+                <rect x="224" y="243" width="20" height="20" rx="3" fill="rgba(0,87,255,0.15)"/>
+                <rect x="224" y="268" width="90" height="7" rx="1" fill="rgba(255,255,255,0.5)"/>
+                <rect x="224" y="279" width="130" height="5" rx="1" fill="rgba(255,255,255,0.12)"/>
+                <rect x="224" y="288" width="110" height="5" rx="1" fill="rgba(255,255,255,0.12)"/>
+                <rect x="408" y="232" width="180" height="75" rx="4" fill="#161616"/>
+                <rect x="418" y="243" width="20" height="20" rx="3" fill="rgba(0,87,255,0.15)"/>
+                <rect x="418" y="268" width="90" height="7" rx="1" fill="rgba(255,255,255,0.5)"/>
+                <rect x="418" y="279" width="130" height="5" rx="1" fill="rgba(255,255,255,0.12)"/>
+                <rect x="418" y="288" width="110" height="5" rx="1" fill="rgba(255,255,255,0.12)"/>
+                <rect x="602" y="232" width="178" height="75" rx="4" fill="#161616"/>
+                <rect x="612" y="243" width="20" height="20" rx="3" fill="rgba(0,87,255,0.15)"/>
+                <rect x="612" y="268" width="90" height="7" rx="1" fill="rgba(255,255,255,0.5)"/>
+                <rect x="612" y="279" width="130" height="5" rx="1" fill="rgba(255,255,255,0.12)"/>
+                <rect x="612" y="288" width="110" height="5" rx="1" fill="rgba(255,255,255,0.12)"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+          <div class="portfolio-hover-overlay">
+            <div class="overlay-problem">Problem: Outdated site — zero enquiries online</div>
+            <div class="overlay-result">↑ 220% more quote requests in 60 days</div>
+          </div>
+        </div>
+        <div class="portfolio-info">
+          <div class="portfolio-tag">Trades & Services</div>
+          <div class="portfolio-title">Kinetic Trades — Website Redesign</div>
+          <div class="portfolio-result">Old site lost leads to competitors. New site: <strong>+220% enquiries</strong> in 60 days.</div>
+        </div>
+      </div>
+
+      <!-- CARD 2 — River & Co (light retail theme) -->
+      <div class="portfolio-card reveal reveal-d1">
+        <div class="portfolio-thumb">
+          <div class="mock-browser">
+            <div class="mock-bar">
+              <div class="mock-dot mock-dot-r"></div><div class="mock-dot mock-dot-y"></div><div class="mock-dot mock-dot-g"></div>
+              <div class="mock-url">riverandco.com.au</div>
+            </div>
+            <div class="mock-screen">
+              <svg viewBox="0 0 400 258" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+                <defs><linearGradient id="rg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#f9f5f0"/><stop offset="100%" stop-color="#ede5d8"/></linearGradient></defs>
+                <rect width="400" height="258" fill="url(#rg)"/>
+                <rect width="400" height="28" fill="#fff"/>
+                <rect x="14" y="9" width="38" height="10" rx="1" fill="#2d2d2d"/>
+                <rect x="60" y="11" width="22" height="5" rx="1" fill="#bbb"/>
+                <rect x="88" y="11" width="22" height="5" rx="1" fill="#bbb"/>
+                <rect x="116" y="11" width="22" height="5" rx="1" fill="#bbb"/>
+                <rect x="340" y="7" width="46" height="14" rx="2" fill="#2d2d2d"/>
+                <rect x="0" y="28" width="400" height="105" fill="#e8dfd3"/>
+                <rect x="18" y="44" width="125" height="14" rx="2" fill="#2d2d2d" opacity="0.82"/>
+                <rect x="18" y="62" width="95" height="14" rx="2" fill="#2d2d2d" opacity="0.82"/>
+                <rect x="18" y="82" width="165" height="5" rx="1" fill="#999" opacity="0.55"/>
+                <rect x="18" y="91" width="135" height="5" rx="1" fill="#999" opacity="0.55"/>
+                <rect x="18" y="106" width="72" height="16" rx="2" fill="#2d2d2d"/>
+                <rect x="240" y="36" width="145" height="88" rx="3" fill="#d6cab8"/>
+                <ellipse cx="313" cy="74" rx="35" ry="28" fill="#c4b49e" opacity="0.6"/>
+                <rect x="0" y="133" width="400" height="18" fill="#fff"/>
+                <rect x="15" y="139" width="55" height="6" rx="1" fill="#888"/>
+                <rect x="80" y="139" width="55" height="6" rx="1" fill="#888"/>
+                <rect x="145" y="139" width="55" height="6" rx="1" fill="#888"/>
+                <rect x="210" y="139" width="55" height="6" rx="1" fill="#888"/>
+                <rect x="275" y="139" width="55" height="6" rx="1" fill="#888"/>
+                <rect x="8" y="158" width="116" height="85" rx="3" fill="#ddd4c8"/>
+                <rect x="8" y="237" width="75" height="5" rx="1" fill="#666" opacity="0.5"/>
+                <rect x="8" y="245" width="45" height="5" rx="1" fill="#999" opacity="0.4"/>
+                <rect x="132" y="158" width="116" height="85" rx="3" fill="#cfc4b5"/>
+                <rect x="132" y="237" width="75" height="5" rx="1" fill="#666" opacity="0.5"/>
+                <rect x="132" y="245" width="45" height="5" rx="1" fill="#999" opacity="0.4"/>
+                <rect x="256" y="158" width="136" height="85" rx="3" fill="#d8cfc3"/>
+                <rect x="256" y="237" width="75" height="5" rx="1" fill="#666" opacity="0.5"/>
+                <rect x="256" y="245" width="45" height="5" rx="1" fill="#999" opacity="0.4"/>
+              </svg>
+            </div>
+          </div>
+          <div class="portfolio-hover-overlay">
+            <div class="overlay-problem">Problem: No online presence, all word of mouth</div>
+            <div class="overlay-result">40+ enquiries in the first 30 days</div>
+          </div>
+        </div>
+        <div class="portfolio-info">
+          <div class="portfolio-tag">Retail & E-Commerce</div>
+          <div class="portfolio-title">River & Co. — New Store Launch</div>
+          <div class="portfolio-result">Built from scratch. <strong>40+ enquiries</strong> in the first 30 days.</div>
+        </div>
+      </div>
+
+      <!-- CARD 3 — SL Beauty (pink/dark theme) -->
+      <div class="portfolio-card reveal reveal-d2">
+        <div class="portfolio-thumb">
+          <div class="mock-browser">
+            <div class="mock-bar">
+              <div class="mock-dot mock-dot-r"></div><div class="mock-dot mock-dot-y"></div><div class="mock-dot mock-dot-g"></div>
+              <div class="mock-url">slbeautystudio.com.au</div>
+            </div>
+            <div class="mock-screen">
+              <svg viewBox="0 0 400 258" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+                <defs><linearGradient id="bgg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#160a10"/><stop offset="100%" stop-color="#331020"/></linearGradient></defs>
+                <rect width="400" height="258" fill="url(#bgg)"/>
+                <rect width="400" height="28" fill="rgba(0,0,0,0.55)"/>
+                <rect x="14" y="9" width="36" height="10" rx="1" fill="#d4607a"/>
+                <rect x="58" y="11" width="20" height="5" rx="1" fill="rgba(255,255,255,0.18)"/>
+                <rect x="84" y="11" width="20" height="5" rx="1" fill="rgba(255,255,255,0.18)"/>
+                <rect x="110" y="11" width="20" height="5" rx="1" fill="rgba(255,255,255,0.18)"/>
+                <rect x="330" y="7" width="60" height="14" rx="2" fill="#d4607a"/>
+                <rect x="0" y="28" width="400" height="105" fill="rgba(212,96,122,0.05)"/>
+                <rect x="18" y="43" width="125" height="14" rx="2" fill="rgba(255,255,255,0.82)"/>
+                <rect x="18" y="61" width="100" height="14" rx="2" fill="rgba(255,255,255,0.82)"/>
+                <rect x="18" y="81" width="168" height="5" rx="1" fill="rgba(255,255,255,0.18)"/>
+                <rect x="18" y="90" width="140" height="5" rx="1" fill="rgba(255,255,255,0.18)"/>
+                <rect x="18" y="105" width="82" height="17" rx="8" fill="#d4607a"/>
+                <rect x="238" y="36" width="148" height="90" rx="4" fill="rgba(212,96,122,0.12)" stroke="rgba(212,96,122,0.2)" stroke-width="1"/>
+                <ellipse cx="312" cy="76" rx="32" ry="35" fill="rgba(212,96,122,0.18)"/>
+                <rect x="288" y="50" width="65" height="4" rx="1" fill="rgba(255,255,255,0.12)"/>
+                <rect x="288" y="58" width="50" height="4" rx="1" fill="rgba(255,255,255,0.08)"/>
+                <rect y="143" width="400" height="26" fill="#0d0d0d"/>
+                <rect x="12" y="152" width="52" height="7" rx="1" fill="rgba(212,96,122,0.55)"/>
+                <rect x="76" y="152" width="52" height="7" rx="1" fill="rgba(212,96,122,0.55)"/>
+                <rect x="140" y="152" width="52" height="7" rx="1" fill="rgba(212,96,122,0.55)"/>
+                <rect x="204" y="152" width="52" height="7" rx="1" fill="rgba(212,96,122,0.55)"/>
+                <rect x="268" y="152" width="52" height="7" rx="1" fill="rgba(212,96,122,0.55)"/>
+                <rect x="8" y="177" width="115" height="68" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(212,96,122,0.18)" stroke-width="1"/>
+                <rect x="16" y="187" width="58" height="5" rx="1" fill="rgba(255,255,255,0.4)"/>
+                <rect x="16" y="196" width="82" height="4" rx="1" fill="rgba(255,255,255,0.1)"/>
+                <rect x="16" y="204" width="70" height="4" rx="1" fill="rgba(255,255,255,0.1)"/>
+                <rect x="16" y="216" width="48" height="14" rx="7" fill="#d4607a" opacity="0.65"/>
+                <rect x="131" y="177" width="115" height="68" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(212,96,122,0.18)" stroke-width="1"/>
+                <rect x="139" y="187" width="58" height="5" rx="1" fill="rgba(255,255,255,0.4)"/>
+                <rect x="139" y="196" width="82" height="4" rx="1" fill="rgba(255,255,255,0.1)"/>
+                <rect x="139" y="204" width="70" height="4" rx="1" fill="rgba(255,255,255,0.1)"/>
+                <rect x="139" y="216" width="48" height="14" rx="7" fill="#d4607a" opacity="0.65"/>
+                <rect x="254" y="177" width="138" height="68" rx="3" fill="rgba(255,255,255,0.03)" stroke="rgba(212,96,122,0.18)" stroke-width="1"/>
+                <rect x="262" y="187" width="58" height="5" rx="1" fill="rgba(255,255,255,0.4)"/>
+                <rect x="262" y="196" width="82" height="4" rx="1" fill="rgba(255,255,255,0.1)"/>
+                <rect x="262" y="204" width="70" height="4" rx="1" fill="rgba(255,255,255,0.1)"/>
+                <rect x="262" y="216" width="48" height="14" rx="7" fill="#d4607a" opacity="0.65"/>
+              </svg>
+            </div>
+          </div>
+          <div class="portfolio-hover-overlay">
+            <div class="overlay-problem">Problem: Bookings only through Instagram DMs</div>
+            <div class="overlay-result">↑ 180% more bookings with online system</div>
+          </div>
+        </div>
+        <div class="portfolio-info">
+          <div class="portfolio-tag">Health & Beauty</div>
+          <div class="portfolio-title">SL Beauty — Conversion Overhaul</div>
+          <div class="portfolio-result">Added online booking. <strong>Bookings up 180%</strong>, zero phone tag.</div>
+        </div>
+      </div>
+
+      <!-- CARD 4 — Pinnacle Law (gold/dark corporate) -->
+      <div class="portfolio-card reveal reveal-d3">
+        <div class="portfolio-thumb">
+          <div class="mock-browser">
+            <div class="mock-bar">
+              <div class="mock-dot mock-dot-r"></div><div class="mock-dot mock-dot-y"></div><div class="mock-dot mock-dot-g"></div>
+              <div class="mock-url">pinnaclelaw.com.au</div>
+            </div>
+            <div class="mock-screen">
+              <svg viewBox="0 0 400 258" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+                <defs><linearGradient id="lawg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0c0b08"/><stop offset="100%" stop-color="#1c1710"/></linearGradient></defs>
+                <rect width="400" height="258" fill="url(#lawg)"/>
+                <rect width="400" height="28" fill="rgba(0,0,0,0.72)"/>
+                <rect x="14" y="9" width="36" height="10" rx="1" fill="#c9a84c"/>
+                <rect x="58" y="11" width="22" height="5" rx="1" fill="rgba(255,255,255,0.16)"/>
+                <rect x="86" y="11" width="22" height="5" rx="1" fill="rgba(255,255,255,0.16)"/>
+                <rect x="114" y="11" width="22" height="5" rx="1" fill="rgba(255,255,255,0.16)"/>
+                <rect x="142" y="11" width="22" height="5" rx="1" fill="rgba(255,255,255,0.16)"/>
+                <rect x="328" y="7" width="60" height="14" rx="1" fill="#c9a84c"/>
+                <rect x="0" y="28" width="400" height="2" fill="#c9a84c" opacity="0.3"/>
+                <rect x="0" y="30" width="400" height="105" fill="rgba(201,168,76,0.02)"/>
+                <rect x="22" y="42" width="10" height="1" rx="0" fill="#c9a84c" opacity="0.6"/>
+                <rect x="36" y="40" width="68" height="5" rx="1" fill="#c9a84c" opacity="0.4"/>
+                <rect x="22" y="53" width="148" height="14" rx="1" fill="rgba(255,255,255,0.82)"/>
+                <rect x="22" y="71" width="118" height="14" rx="1" fill="rgba(255,255,255,0.82)"/>
+                <rect x="22" y="91" width="175" height="5" rx="1" fill="rgba(255,255,255,0.14)"/>
+                <rect x="22" y="100" width="148" height="5" rx="1" fill="rgba(255,255,255,0.14)"/>
+                <rect x="22" y="114" width="88" height="17" rx="1" fill="#c9a84c"/>
+                <rect x="118" y="114" width="75" height="17" rx="1" fill="transparent" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+                <rect x="258" y="38" width="128" height="90" rx="3" fill="rgba(201,168,76,0.05)" stroke="rgba(201,168,76,0.12)" stroke-width="1"/>
+                <rect x="268" y="50" width="48" height="5" rx="1" fill="rgba(201,168,76,0.35)"/>
+                <rect x="268" y="60" width="68" height="4" rx="1" fill="rgba(255,255,255,0.08)"/>
+                <rect x="268" y="68" width="58" height="4" rx="1" fill="rgba(255,255,255,0.08)"/>
+                <rect x="268" y="76" width="63" height="4" rx="1" fill="rgba(255,255,255,0.08)"/>
+                <rect x="268" y="90" width="44" height="13" rx="1" fill="rgba(201,168,76,0.25)"/>
+                <rect y="145" width="400" height="26" fill="#080807"/>
+                <rect x="12" y="154" width="58" height="6" rx="1" fill="rgba(201,168,76,0.45)"/>
+                <rect x="82" y="154" width="58" height="6" rx="1" fill="rgba(201,168,76,0.45)"/>
+                <rect x="152" y="154" width="58" height="6" rx="1" fill="rgba(201,168,76,0.45)"/>
+                <rect x="222" y="154" width="58" height="6" rx="1" fill="rgba(201,168,76,0.45)"/>
+                <rect x="292" y="154" width="58" height="6" rx="1" fill="rgba(201,168,76,0.45)"/>
+                <rect x="8" y="179" width="86" height="68" rx="2" fill="rgba(255,255,255,0.02)" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
+                <ellipse cx="51" cy="202" rx="18" ry="18" fill="rgba(201,168,76,0.1)"/>
+                <rect x="22" y="226" width="52" height="5" rx="1" fill="rgba(255,255,255,0.2)"/>
+                <rect x="102" y="179" width="86" height="68" rx="2" fill="rgba(255,255,255,0.02)" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
+                <ellipse cx="145" cy="202" rx="18" ry="18" fill="rgba(201,168,76,0.1)"/>
+                <rect x="116" y="226" width="52" height="5" rx="1" fill="rgba(255,255,255,0.2)"/>
+                <rect x="196" y="179" width="86" height="68" rx="2" fill="rgba(255,255,255,0.02)" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
+                <ellipse cx="239" cy="202" rx="18" ry="18" fill="rgba(201,168,76,0.1)"/>
+                <rect x="210" y="226" width="52" height="5" rx="1" fill="rgba(255,255,255,0.2)"/>
+                <rect x="290" y="179" width="102" height="68" rx="2" fill="rgba(201,168,76,0.05)" stroke="rgba(201,168,76,0.14)" stroke-width="1"/>
+                <rect x="302" y="194" width="70" height="6" rx="1" fill="rgba(255,255,255,0.45)"/>
+                <rect x="302" y="204" width="55" height="4" rx="1" fill="rgba(255,255,255,0.1)"/>
+                <rect x="302" y="212" width="60" height="4" rx="1" fill="rgba(255,255,255,0.1)"/>
+                <rect x="302" y="225" width="50" height="12" rx="1" fill="#c9a84c" opacity="0.45"/>
+              </svg>
+            </div>
+          </div>
+          <div class="portfolio-hover-overlay">
+            <div class="overlay-problem">Problem: Outdated site losing credibility</div>
+            <div class="overlay-result">Premium rebrand — new corporate clients in 2 weeks</div>
+          </div>
+        </div>
+        <div class="portfolio-info">
+          <div class="portfolio-tag">Professional Services</div>
+          <div class="portfolio-title">Pinnacle Law — Brand + Web</div>
+          <div class="portfolio-result">Repositioned as premium firm. <strong>New corporate clients</strong> in 2 weeks.</div>
+        </div>
+      </div>
+
+    </div><!-- /portfolio-grid -->
+  </div>
+</section>
+
+<!-- ========== PROCESS ========== -->
+<section id="process" style="background:#050505;">
+  <div class="section-inner">
+    <div class="section-label reveal">How It Works</div>
+    <div class="section-h2 reveal">Simple Process.<br>Real Results.</div>
+    <p class="section-sub reveal">From first call to live website — clear, fast, and stress-free.</p>
+    <div class="process-steps">
+      <div class="process-step reveal reveal-d1">
+        <span class="step-num">01</span>
+        <span class="step-icon">🎯</span>
+        <div class="step-title">Strategy</div>
+        <p class="step-desc">We dig into your business, goals, and audience. Every decision that follows starts with a clear plan.</p>
+      </div>
+      <div class="process-step reveal reveal-d2">
+        <span class="step-num">02</span>
+        <span class="step-icon">✏️</span>
+        <div class="step-title">Design</div>
+        <p class="step-desc">You see your website before a single line of code is written. Revisions until it's exactly right.</p>
+      </div>
+      <div class="process-step reveal reveal-d3">
+        <span class="step-num">03</span>
+        <span class="step-icon">⚙️</span>
+        <div class="step-title">Build</div>
+        <p class="step-desc">Fast, clean code. Mobile-first. SEO-ready. Built to perform now and scale as you grow.</p>
+      </div>
+      <div class="process-step reveal reveal-d4">
+        <span class="step-num">04</span>
+        <span class="step-icon">🚀</span>
+        <div class="step-title">Launch</div>
+        <p class="step-desc">We handle everything — domain, hosting, testing. You just watch your new site go live.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHY US ========== -->
+<section id="why">
+  <div class="section-inner">
+    <div class="why-layout">
+      <div>
+        <div class="section-label reveal">Why BP Websites</div>
+        <div class="section-h2 reveal">We Measure Success<br>in Results.</div>
+        <div class="why-list">
+          <div class="why-item reveal reveal-d1">
+            <div class="why-bullet">⚡</div>
+            <div>
+              <div class="why-title">Fast Delivery</div>
+              <div class="why-desc">Most projects delivered in 2–4 weeks. No six-month timelines. No endless back-and-forth.</div>
+            </div>
+          </div>
+          <div class="why-item reveal reveal-d2">
+            <div class="why-bullet">📈</div>
+            <div>
+              <div class="why-title">Results-Driven Design</div>
+              <div class="why-desc">Every element is designed around one question: does this help convert? Beautiful and functional.</div>
+            </div>
+          </div>
+          <div class="why-item reveal reveal-d3">
+            <div class="why-bullet">🤝</div>
+            <div>
+              <div class="why-title">Direct Communication</div>
+              <div class="why-desc">No account managers. You work directly with the people actually building your site.</div>
+            </div>
+          </div>
+          <div class="why-item reveal reveal-d4">
+            <div class="why-bullet">🌏</div>
+            <div>
+              <div class="why-title">Perth-Based, Global Reach</div>
+              <div class="why-desc">Local enough to meet for coffee. Experienced enough to compete with any agency worldwide.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-d2">
+        <div class="why-visual-card">
+          <div class="card-inner-label">Average Client Performance</div>
+          <div class="card-inner-stat">+248%</div>
+          <div class="card-inner-sub">Revenue growth in Year 1 after launch</div>
+          <div>
+            <div class="bar-label"><span>Lead Generation</span><span>+300%</span></div>
+            <div class="bar-wrap"><div class="bar-fill" style="width:92%"></div></div>
+            <div class="bar-label"><span>Website Speed Score</span><span>98/100</span></div>
+            <div class="bar-wrap"><div class="bar-fill" style="width:98%; animation-delay:0.3s"></div></div>
+            <div class="bar-label"><span>Client Retention</span><span>98%</span></div>
+            <div class="bar-wrap"><div class="bar-fill" style="width:98%; animation-delay:0.5s"></div></div>
+            <div class="bar-label"><span>On-Time Delivery</span><span>100%</span></div>
+            <div class="bar-wrap"><div class="bar-fill" style="width:100%; animation-delay:0.7s"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section id="about" style="background:#050505;">
+  <div class="section-inner">
+    <div class="about-layout">
+      <div>
+        <div class="section-label reveal">About Us</div>
+        <span class="about-badge reveal">Perth, Western Australia 🇦🇺</span>
+        <div class="section-h2 reveal">Built on One<br>Simple Belief.</div>
+        <p class="about-body reveal reveal-d1">
+          <strong>Your website should work as hard as you do.</strong> Too many businesses settle for websites that look okay but do nothing. We built BP Websites to change that.
+        </p>
+        <p class="about-body reveal reveal-d2">
+          Based in Perth, we work with businesses across Australia and globally — from sole traders to established companies — who are serious about growth. We don't do cookie-cutter. We don't do slow. We build sites that <strong>generate real revenue.</strong>
+        </p>
+        <p class="about-body reveal reveal-d3">
+          Every project is handled by people who actually care about your outcome. That's why our clients keep coming back.
+        </p>
+        <a href="#contact" class="btn-primary reveal reveal-d4" style="margin-top:1rem;">Work With Us →</a>
+      </div>
+      <div class="about-right reveal reveal-d2">
+        <div class="about-stat-card">
+          <div class="about-stat-num">5+</div>
+          <div class="about-stat-label">Years delivering results</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-num">120+</div>
+          <div class="about-stat-label">Projects completed</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-num">15+</div>
+          <div class="about-stat-label">Industries served</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="about-stat-num">AU→🌏</div>
+          <div class="about-stat-label">Perth-based, global reach</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA BAND ========== -->
+<div class="cta-band">
+  <div class="cta-band-content">
+    <h2>Ready to Upgrade<br>Your Website?</h2>
+    <p>Let's build something that actually works for your business.</p>
+    <a href="#contact" class="btn-white">Start Your Project →</a>
+  </div>
+</div>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-layout">
+      <div>
+        <div class="section-label reveal">Get In Touch</div>
+        <div class="section-h2 reveal">Let's Build<br>Something Great.</div>
+        <p class="section-sub reveal" style="margin-bottom:3rem;">No commitment. No pressure. Just a real conversation about your website and what's possible.</p>
+
+        <!-- Message us callout -->
+        <div class="contact-reach reveal reveal-d1">
+          <div class="contact-reach-label">Message us directly at</div>
+          <a href="mailto:bp.websites@mail.com" class="contact-reach-email">bp.websites@mail.com</a>
+          <div class="contact-reach-or">or call / text</div>
+          <a href="tel:+61483887494" class="contact-reach-phone">+61 483 887 494</a>
+        </div>
+
+        <div class="contact-info-item reveal reveal-d2" style="margin-top:2.5rem;">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">Perth, Western Australia</div>
+          </div>
+        </div>
+        <div class="contact-info-item reveal reveal-d3">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Response Time</div>
+            <div class="contact-value">Within 24 hours</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           FORMSPREE — sends submissions to bp.websites@mail.com
+           STEP (one-time, 2 minutes):
+             1. Go to https://formspree.io and sign up free
+             2. Click "New Form" → name it "BP Websites Contact"
+             3. Set email to: bp.websites@mail.com
+             4. Copy your endpoint e.g. https://formspree.io/f/xyzabcde
+             5. Replace YOUR_FORMSPREE_ID below with just the ID part (e.g. xyzabcde)
+           FREE TIER: 50 submissions/month — plenty for a growing agency
+      ============================================================= -->
+      <form
+        class="contact-form reveal reveal-d1"
+        id="contactForm"
+        action="https://formspree.io/f/xnjloeqe"
+        method="POST"
+        novalidate
+      >
+        <!-- Formspree honeypot spam protection -->
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+        <!-- Redirect back to same page after submit (Formspree AJAX overrides this) -->
+        <input type="hidden" name="_subject" value="New Enquiry — BP Websites">
+
+        <!-- Name -->
+        <div class="form-field">
+          <label for="fname">Name *</label>
+          <input
+            type="text"
+            id="fname"
+            name="name"
+            placeholder="Your full name"
+            required
+            autocomplete="name"
+          >
+        </div>
+
+        <!-- Email -->
+        <div class="form-field">
+          <label for="femail">Email Address *</label>
+          <input
+            type="email"
+            id="femail"
+            name="email"
+            placeholder="you@yourbusiness.com"
+            required
+            autocomplete="email"
+          >
+        </div>
+
+        <!-- Message -->
+        <div class="form-field">
+          <label for="fmessage">Message *</label>
+          <textarea
+            id="fmessage"
+            name="message"
+            placeholder="Tell us about your business and what you want your website to achieve..."
+            required
+            style="height:150px;"
+          ></textarea>
+        </div>
+
+        <div class="form-msg error-msg" id="formError"></div>
+        <div class="form-msg success-msg" id="formSuccess">✓ Message sent! We'll be in touch within 24 hours.</div>
+
+        <button type="submit" class="form-submit" id="submitBtn">Send My Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">BP<span>.</span>Websites</div>
+      <p class="footer-tagline">Perth-based web design agency building high-performance websites for businesses that want real results — locally and globally.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+        <a href="#" class="social-link" aria-label="Instagram">ig</a>
+        <a href="#" class="social-link" aria-label="Facebook">fb</a>
+        <a href="#" class="social-link" aria-label="X / Twitter">𝕏</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Landing Pages</a></li>
+        <li><a href="#services">Full Web Design</a></li>
+        <li><a href="#services">Website Redesign</a></li>
+        <li><a href="#services">Maintenance</a></li>
+        <li><a href="#services">E-Commerce</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#work">Our Work</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#why">Why Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#contact">Start a Project</a></li>
+        <li><a href="mailto:bp.websites@mail.com">bp.websites@mail.com</a></li>
+        <li><a href="tel:+61483887494">+61 483 887 494</a></li>
+        <li><a href="#contact">Perth, WA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 BP Websites. All rights reserved.</span>
+    <span>
+      <a href="#">Privacy Policy</a> &nbsp;·&nbsp;
+      <a href="#">Terms of Service</a>
+    </span>
+  </div>
+</footer>
+
+<!-- ========== JAVASCRIPT ========== -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ─── Custom Cursor ───────────────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+if (cursor && ring) {
+  let rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+    rx += (e.clientX - rx) * 0.12;
+    ry += (e.clientY - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+  });
+  // Smooth ring with rAF
+  (function animRing() {
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); ring.classList.add('hover'); });
+    el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); ring.classList.remove('hover'); });
+  });
+}
+
+// ─── Sticky Nav ──────────────────────────────────────────────────
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// ─── Mobile Nav ──────────────────────────────────────────────────
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+hamburger.addEventListener('click', () => {
+  const open = hamburger.classList.toggle('open');
+  mobileNav.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+document.querySelectorAll('.mob-link').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileNav.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+});
+
+// ─── Reveal on Scroll ────────────────────────────────────────────
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+reveals.forEach(el => revealObs.observe(el));
+
+// ─── Smooth Anchor Scroll ────────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = 80;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+// ─── Contact Form → Formspree ─────────────────────────────────────
+// Sends to: bp.websites@mail.com
+// Docs: https://formspree.io/
+const form        = document.getElementById('contactForm');
+const submitBtn   = document.getElementById('submitBtn');
+const formError   = document.getElementById('formError');
+const formSuccess = document.getElementById('formSuccess');
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  formError.style.display   = 'none';
+  formSuccess.style.display = 'none';
+
+  // Clear previous error highlights
+  form.querySelectorAll('.error').forEach(f => f.classList.remove('error'));
+
+  // Client-side validation
+  let valid = true;
+  form.querySelectorAll('[required]').forEach(field => {
+    if (!field.value.trim()) { field.classList.add('error'); valid = false; }
+  });
+
+  // Email format check
+  const emailEl = document.getElementById('femail');
+  if (emailEl && emailEl.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value)) {
+    emailEl.classList.add('error'); valid = false;
+  }
+
+  if (!valid) {
+    formError.textContent = 'Please fill in all required fields.';
+    formError.style.display = 'block';
+    form.querySelector('.error')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  // Check Formspree ID is set
+  const action = form.getAttribute('action');
+  if (!action || action.includes('YOUR_FORMSPREE_ID')) {
+    formError.textContent = 'Form not yet activated. Message us directly at bp.websites@mail.com or +61 483 887 494';
+    formError.style.display = 'block';
+    return;
+  }
+
+  // Sending state
+  submitBtn.disabled    = true;
+  submitBtn.textContent = 'Sending...';
+
+  try {
+    const response = await fetch(action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      formSuccess.style.display = 'block';
+      form.reset();
+      submitBtn.textContent      = '✓ Sent!';
+      submitBtn.style.background = '#059669';
+      submitBtn.disabled         = false;
+      formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => {
+        submitBtn.textContent      = 'Send My Message →';
+        submitBtn.style.background = '';
+        formSuccess.style.display  = 'none';
+      }, 6000);
+    } else {
+      const data = await response.json();
+      throw new Error(data?.errors?.[0]?.message || 'Submission failed');
+    }
+  } catch (err) {
+    formError.textContent = 'Something went wrong. Please contact us directly at bp.websites@mail.com or call +61 483 887 494';
+    formError.style.display = 'block';
+    submitBtn.textContent      = 'Send My Message →';
+    submitBtn.style.background = '';
+    submitBtn.disabled         = false;
+  }
+});
+
+// Clear error highlight on input
+form.querySelectorAll('input, textarea, select').forEach(field => {
+  field.addEventListener('input', () => field.classList.remove('error'));
+});
+
+// ─── Counter Animation ────────────────────────────────────────────
+function animateCounter(el, target, suffix) {
+  const duration = 2000;
+  const start = performance.now();
+  const update = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const raw = el.dataset.count;
+    const suffix = el.dataset.suffix || '';
+    if (raw) { animateCounter(el, parseInt(raw), suffix); counterObs.unobserve(el); }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+</script>
+</body>
+</html>
